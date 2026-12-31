@@ -7,6 +7,11 @@
       height="100vh"
       >
       <MglNavigationControl />
+      <MglMarker
+        v-for="shop in data"
+        :coordinates="[shop.longitude, shop.latitude]"
+        :key="shop.id"
+      />
     </MglMap>
   </ClientOnly>
 </template>
@@ -17,4 +22,12 @@ const config = useRuntimeConfig();
 const style = `https://api.maptiler.com/maps/jp-gsi-standard/style.json?key=${config.public.maptilerKey}`;
 const center = [139.622, 35.466];
 const zoom = 15;
+const { data, error } = await useFetch(
+  'http://127.0.0.1:8000/api/shops',
+  {
+    headers: {
+      Accept: 'application/json'
+    }
+  }
+)
 </script>
