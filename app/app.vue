@@ -5,13 +5,26 @@
       :center="center"
       :zoom="zoom"
       height="100vh"
-      >
+    >
       <MglNavigationControl />
       <MglMarker
         v-for="shop in data"
         :coordinates="[shop.longitude, shop.latitude]"
         :key="shop.id"
-      />
+      >
+        <MglPopup
+          :close-on-click="true"
+        >
+          <div>
+            <h3>{{ shop.name }}</h3>
+            <p>住所 <br>
+              {{ shop.address }}</p>
+            <p>営業時間 <br>
+              {{ shop.opening_hours }}
+            </p>
+          </div>
+        </MglPopup>
+      </MglMarker>
     </MglMap>
   </ClientOnly>
 </template>
