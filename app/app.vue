@@ -36,7 +36,7 @@ const style = `https://api.maptiler.com/maps/jp-gsi-standard/style.json?key=${co
 const center = [139.622, 35.466];
 const zoom = 15;
 const { data, error } = await useFetch(
-  'http://127.0.0.1:8000/api/shops',
+  `${config.public.apiBaseUrl}/shops`,
   {
     headers: {
       Accept: 'application/json'
